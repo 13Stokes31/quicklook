@@ -56,6 +56,19 @@
   antigua eliminada el 19 de octubre de 2026. La distribución disponible utiliza
   `quicklook-bin`; no restaurar la herramienta retirada sin acuerdo con AUR.
 
+## Navegación y caché del visor Qt
+
+- [ ] **Conservar la ubicación del enlace simbólico al navegar.** Al abrir un
+  enlace desde Dolphin, el visor muestra el nombre del archivo destino y las
+  flechas recorren la carpeta de ese destino. Debe mostrar el nombre del enlace
+  y recorrer su carpeta, leyendo el contenido al que apunta. Comprobar con un
+  enlace a un archivo de otra carpeta. [Navegación](src/nav.rs#L87)
+- [ ] **Invalidar la caché cuando se sustituya una imagen.** Si otro programa
+  reemplaza una imagen mientras el visor está abierto, navegar a la siguiente
+  y volver muestra la versión antigua. Comprobar que se carga la nueva sin
+  cerrar la ventana y que se mantienen los límites de la caché.
+  [Carga de imágenes](src/prefetch.rs#L182)
+
 ## Pendientes previos
 
 - [ ] Valorar adaptar el módulo de blur suave propio de KWin 6.7.5 a KWin 6.8.
